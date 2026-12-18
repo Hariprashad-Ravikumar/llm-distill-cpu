@@ -1,0 +1,42 @@
+name: Fetch data and base model
+
+# Run by hand when your machine can't reach the Hugging Face Hub. It samples the
+# LLM-labelled corpus and downloads the student's starting checkpoint, then
+# uploads both as a short-lived artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      n_rows:
+        description: Number of labelled documents to sample
+        default: "50000"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-fetch.txt
+      - name: Sample labelled documents
+        env:
+          PYTHONPATH: src
+        run: python -m distill.data fetch --n "${{ inputs.n_rows }}"
+      - name: Download base model
+        env:
+          PYTHONPATH: src
+        run: python scripts/fetch_base_model.py
+      - run: ls -la data models/base
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assets
+          path: |
+            data/raw.parquet
+            models/base/
+          retention-days: 3
+          compression-level: 0

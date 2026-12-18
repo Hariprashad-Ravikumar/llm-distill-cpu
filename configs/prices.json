@@ -1,0 +1,36 @@
+{
+  "notes": "Teacher labels came from Llama-3-70B-Instruct. Llama 3.3 70B Instruct is the same size and is what providers host today. LLM prices: OpenRouter's per-provider pricing page for Llama 3.3 70B Instruct. CPU price: c7i.xlarge (4 vCPU, 8 GiB) on-demand, us-east-1, as listed by DoiT's EC2 price tracker. Re-check both before quoting.",
+  "llm": [
+    {
+      "provider": "Groq",
+      "model": "Llama 3.3 70B Instruct",
+      "input_usd_per_m": 0.59,
+      "output_usd_per_m": 0.79,
+      "source": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct/pricing",
+      "retrieved": "2026-12-18"
+    },
+    {
+      "provider": "Amazon Bedrock",
+      "model": "Llama 3.3 70B Instruct",
+      "input_usd_per_m": 0.72,
+      "output_usd_per_m": 0.72,
+      "source": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct/pricing",
+      "retrieved": "2026-12-18"
+    },
+    {
+      "provider": "DeepInfra (Turbo, cheapest listed)",
+      "model": "Llama 3.3 70B Instruct",
+      "input_usd_per_m": 0.10,
+      "output_usd_per_m": 0.32,
+      "source": "https://openrouter.ai/meta-llama/llama-3.3-70b-instruct/pricing",
+      "retrieved": "2026-12-18"
+    }
+  ],
+  "cpu": {
+    "instance": "AWS c7i.xlarge",
+    "vcpus": 4,
+    "usd_per_hour": 0.1785,
+    "source": "https://www.doit.com/compute/spot/us-east-1/c7i.xlarge",
+    "retrieved": "2026-12-18"
+  }
+}

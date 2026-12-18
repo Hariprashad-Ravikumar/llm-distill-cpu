@@ -1,0 +1,7 @@
+# Only for `make fetch` (needs access to the Hugging Face Hub).
+datasets==5.2.0
+huggingface_hub==2.8.0
+pandas==3.1.2
+pyarrow==26.0.1
+numpy==2.5.5
+scikit-learn==1.10.0

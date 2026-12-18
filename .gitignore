@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Data: only the small CI sample and split stats are committed.
+data/*
+!data/ci_test_sample.parquet
+!data/split_stats.json
+# Models: only the int8 ONNX student and its tokenizer are committed.
+models/*
+!models/onnx/
+models/onnx/*
+!models/onnx/model_int8.onnx
+!models/onnx/tokenizer.json
+!models/onnx/tokenizer_config.json
+!models/onnx/config.json
+results/preds_*.npy
