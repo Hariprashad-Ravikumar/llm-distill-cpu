@@ -9,9 +9,15 @@ on:
       n_rows:
         description: Number of labelled documents to sample
         default: "50000"
+      transfer_branch:
+        description: >-
+          Optional. Also push the assets, split into chunks, to this temporary
+          branch, for machines that can reach GitHub but not artifact storage.
+          Delete the branch once you've pulled it.
+        default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch:
@@ -40,3 +46,17 @@ jobs:
             models/base/
           retention-days: 3
           compression-level: 0
+      - name: Push assets to a temporary branch
+        if: inputs.transfer_branch != ''
+        env:
+          BRANCH: ${{ inputs.transfer_branch }}
+        run: |
+          mkdir -p /tmp/parts
+          tar -cf - data/raw.parquet models/base | split -b 45m - /tmp/parts/assets.tar.part-
+          git config user.name "Hariprashad Ravikumar"
+          git config user.email "109697412+Hariprashad-Ravikumar@users.noreply.github.com"
+          git switch --orphan "$BRANCH"
+          cp /tmp/parts/* .
+          git add assets.tar.part-*
+          git commit -q -m "Temporary transfer of sampled data and base model"
+          git push origin "$BRANCH"
