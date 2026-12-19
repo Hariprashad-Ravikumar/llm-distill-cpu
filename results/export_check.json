@@ -1,0 +1,12 @@
+{
+  "max_abs_diff_fp32_vs_torch": 2.384185791015625e-07,
+  "max_abs_diff_int8_vs_torch": 0.004822477698326111,
+  "size_mb_fp32": 90.873217,
+  "size_mb_int8": 22.965183,
+  "fused_ops": {
+    "EmbedLayerNormalization": 1,
+    "Attention": 6,
+    "BiasGelu": 6,
+    "SkipLayerNormalization": 12
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "base_model": "/home/user/work/llm-distill-cpu/models/base",
+  "train_rows": 36000,
+  "epochs": 2.0,
+  "batch_size": 32,
+  "lr": 0.0001,
+  "max_len": 256,
+  "threads": 4,
+  "bf16_autocast": true,
+  "attn_dropout": 0.0,
+  "train_seconds": 2557.824892625,
+  "best_val_binary_f1": 0.6407766990291262,
+  "log": [
+    {
+      "n": 4000,
+      "binary_f1": 0.5668571428571428,
+      "binary_precision": 0.48627450980392156,
+      "binary_recall": 0.6794520547945205,
+      "accuracy_6class": 0.615,
+      "macro_f1_6class": 0.4472719001389086,
+      "within_1_accuracy": 0.976,
+      "mae": 0.4714100831205142,
+      "spearman": 0.7003714100854179,
+      "step": 375,
+      "elapsed_s": 432.60164884100004
+    },
+    {
+      "n": 4000,
+      "binary_f1": 0.6193029490616622,
+      "binary_precision": 0.6062992125984252,
+      "binary_recall": 0.6328767123287671,
+      "accuracy_6class": 0.66075,
+      "macro_f1_6class": 0.46592747987044286,
+      "within_1_accuracy": 0.9855,
+      "mae": 0.4215823750049458,
+      "spearman": 0.718029164155877,
+      "step": 750,
+      "elapsed_s": 856.6451267700002
+    },
+    {
+      "n": 4000,
+      "binary_f1": 0.49615384615384617,
+      "binary_precision": 0.832258064516129,
+      "binary_recall": 0.35342465753424657,
+      "accuracy_6class": 0.691,
+      "macro_f1_6class": 0.4605521358552207,
+      "within_1_accuracy": 0.98375,
+      "mae": 0.41268795455619695,
+      "spearman": 0.7271373010451496,
+      "step": 1125,
+      "elapsed_s": 1289.813240786
+    },
+    {
+      "n": 4000,
+      "binary_f1": 0.6289655172413792,
+      "binary_precision": 0.6333333333333333,
+      "binary_recall": 0.6246575342465753,
+      "accuracy_6class": 0.67225,
+      "macro_f1_6class": 0.5475406208799096,
+      "within_1_accuracy": 0.9885,
+      "mae": 0.4073946459665895,
+      "spearman": 0.7217930404095958,
+      "step": 1500,
+      "elapsed_s": 1712.96838369
+    },
+    {
+      "n": 4000,
+      "binary_f1": 0.634920634920635,
+      "binary_precision": 0.6707317073170732,
+      "binary_recall": 0.6027397260273972,
+      "accuracy_6class": 0.68525,
+      "macro_f1_6class": 0.5732458166831335,
+      "within_1_accuracy": 0.9895,
+      "mae": 0.3931968761989847,
+      "spearman": 0.7283128006643668,
+      "step": 1875,
+      "elapsed_s": 2138.395805168
+    },
+    {
+      "n": 4000,
+      "binary_f1": 0.6407766990291262,
+      "binary_precision": 0.648876404494382,
+      "binary_recall": 0.6328767123287671,
+      "accuracy_6class": 0.68575,
+      "macro_f1_6class": 0.5813872038587143,
+      "within_1_accuracy": 0.98975,
+      "mae": 0.39455307235149667,
+      "spearman": 0.7314283182159084,
+      "step": 2250,
+      "elapsed_s": 2557.731404516
+    }
+  ]
+}

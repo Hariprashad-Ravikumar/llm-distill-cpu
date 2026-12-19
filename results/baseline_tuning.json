@@ -1,0 +1,54 @@
+[
+  {
+    "n": 4000,
+    "binary_f1": 0.453781512605042,
+    "binary_precision": 0.5869565217391305,
+    "binary_recall": 0.3698630136986301,
+    "accuracy_6class": 0.561,
+    "macro_f1_6class": 0.34265267849633413,
+    "within_1_accuracy": 0.97275,
+    "mae": 0.5251669700145721,
+    "spearman": 0.6071333585405342,
+    "alpha": 0.03,
+    "fit_seconds": 38.86582986500002
+  },
+  {
+    "n": 4000,
+    "binary_f1": 0.4522968197879859,
+    "binary_precision": 0.6368159203980099,
+    "binary_recall": 0.3506849315068493,
+    "accuracy_6class": 0.5705,
+    "macro_f1_6class": 0.40143675750447283,
+    "within_1_accuracy": 0.977,
+    "mae": 0.5112699358835816,
+    "spearman": 0.6211882479883296,
+    "alpha": 0.1,
+    "fit_seconds": 38.307917302999954
+  },
+  {
+    "n": 4000,
+    "binary_f1": 0.4468864468864469,
+    "binary_precision": 0.6740331491712708,
+    "binary_recall": 0.33424657534246577,
+    "accuracy_6class": 0.5945,
+    "macro_f1_6class": 0.41140142272313945,
+    "within_1_accuracy": 0.98025,
+    "mae": 0.49061182553321125,
+    "spearman": 0.6432417858668239,
+    "alpha": 0.3,
+    "fit_seconds": 40.88322914499997
+  },
+  {
+    "n": 4000,
+    "binary_f1": 0.4008016032064127,
+    "binary_precision": 0.746268656716418,
+    "binary_recall": 0.273972602739726,
+    "accuracy_6class": 0.6185,
+    "macro_f1_6class": 0.41559895234803684,
+    "within_1_accuracy": 0.98025,
+    "mae": 0.46975194866210224,
+    "spearman": 0.6680765846555974,
+    "alpha": 1.0,
+    "fit_seconds": 41.60576757899992
+  }
+]

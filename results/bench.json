@@ -1,0 +1,84 @@
+{
+  "machine": {
+    "cpu": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 4,
+    "ram_gb": 16.9,
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "results": [
+    {
+      "backend": "tfidf_ridge",
+      "threads": 4,
+      "load_seconds": 1.442048488999717,
+      "disk_mb": 3.239665,
+      "rss_model_mb": 176.18944,
+      "peak_rss_mb": 250.144,
+      "latency_batch1": {
+        "p50_ms": 0.969031500062556,
+        "p95_ms": 1.480557299873908,
+        "p99_ms": 1.5787256598923705,
+        "mean_ms": 0.9875406539795222
+      },
+      "n_latency": 500,
+      "throughput_docs_per_s": 2039.5313177428093,
+      "throughput_batch_size": 256,
+      "n_throughput": 2000
+    },
+    {
+      "backend": "minilm_torch_fp32",
+      "threads": 4,
+      "load_seconds": 4.441908814000271,
+      "disk_mb": 90.866412,
+      "rss_model_mb": 747.098112,
+      "peak_rss_mb": 1097.8,
+      "latency_batch1": {
+        "p50_ms": 21.55665800000861,
+        "p95_ms": 23.991285800411788,
+        "p99_ms": 26.046584950036046,
+        "mean_ms": 20.276088805971085
+      },
+      "n_latency": 500,
+      "throughput_docs_per_s": 62.11737772372145,
+      "throughput_batch_size": 32,
+      "n_throughput": 2000
+    },
+    {
+      "backend": "minilm_onnx_fp32",
+      "threads": 4,
+      "load_seconds": 0.17710632699981943,
+      "disk_mb": 90.873217,
+      "rss_model_mb": 157.405184,
+      "peak_rss_mb": 542.816,
+      "latency_batch1": {
+        "p50_ms": 15.700114000082976,
+        "p95_ms": 17.015782750286235,
+        "p99_ms": 21.445636369699056,
+        "mean_ms": 14.705347175982752
+      },
+      "n_latency": 500,
+      "throughput_docs_per_s": 62.156959313631496,
+      "throughput_batch_size": 32,
+      "n_throughput": 2000
+    },
+    {
+      "backend": "minilm_onnx_int8",
+      "threads": 4,
+      "load_seconds": 0.09501265200015041,
+      "disk_mb": 22.965183,
+      "rss_model_mb": 74.031104,
+      "peak_rss_mb": 470.58,
+      "latency_batch1": {
+        "p50_ms": 9.950892999768257,
+        "p95_ms": 10.97343210008148,
+        "p99_ms": 12.63424309993752,
+        "mean_ms": 9.24010049401113
+      },
+      "n_latency": 500,
+      "throughput_docs_per_s": 105.00334716229915,
+      "throughput_batch_size": 32,
+      "n_throughput": 2000
+    }
+  ]
+}

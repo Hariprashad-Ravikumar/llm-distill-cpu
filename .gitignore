@@ -15,3 +15,4 @@ models/onnx/*
 !models/onnx/tokenizer_config.json
 !models/onnx/config.json
 results/preds_*.npy
+*.log

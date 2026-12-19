@@ -24,6 +24,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", default="test")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--backends", nargs="+", default=list(AVAILABLE), help="re-score only these; others are kept")
     args = ap.parse_args()
 
     df = load_split(args.split)
@@ -31,8 +32,15 @@ def main() -> None:
         df = df.head(args.limit)
     texts, labels = df["text"].tolist(), df["label"].to_numpy()
 
-    results, preds = {}, {}
+    out_path = RESULTS_DIR / "metrics.json"
+    results = json.loads(out_path.read_text()) if out_path.exists() and args.backends != list(AVAILABLE) else {}
+    preds = {}
     for name, path in AVAILABLE.items():
+        if name not in args.backends:
+            cached = RESULTS_DIR / f"preds_{name}.npy"
+            if cached.exists():
+                preds[name] = np.load(cached)
+            continue
         if not path.exists():
             print(f"skip {name}: {path} missing")
             continue
@@ -47,7 +55,7 @@ def main() -> None:
         )
     results["split"] = args.split
     results["teacher_label_counts"] = {int(k): int(v) for k, v in zip(*np.unique(labels, return_counts=True))}
-    (RESULTS_DIR / "metrics.json").write_text(json.dumps(results, indent=2))
+    out_path.write_text(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":

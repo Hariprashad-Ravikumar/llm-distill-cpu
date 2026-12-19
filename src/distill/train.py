@@ -34,13 +34,15 @@ def encode(tok, texts, max_len):
     return [torch.tensor(ids) for ids in enc["input_ids"]]
 
 
-def batches(ids, labels, batch_size, shuffle, rng):
+def batches(ids, labels, batch_size, shuffle, rng, pad_to=0):
     order = list(range(len(ids)))
     if shuffle:
         rng.shuffle(order)
     for i in range(0, len(order), batch_size):
         idx = order[i : i + batch_size]
         x = pad_sequence([ids[j] for j in idx], batch_first=True, padding_value=0)
+        if pad_to and x.shape[1] < pad_to:  # fixed shapes keep oneDNN's kernel cache warm
+            x = torch.nn.functional.pad(x, (0, pad_to - x.shape[1]))
         mask = (x != 0).long()
         y = torch.tensor([labels[j] for j in idx], dtype=torch.float32) if labels is not None else None
         yield x, mask, y
@@ -68,6 +70,13 @@ def main() -> None:
     ap.add_argument("--eval-every", type=int, default=250)
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument(
+        "--attn-dropout",
+        type=float,
+        default=0.0,
+        help="attention dropout; 0 makes CPU training ~3x faster (masked SDPA falls back to a slow path with dropout)",
+    )
+    ap.add_argument("--bf16", action="store_true", help="bfloat16 autocast (fast on CPUs with AMX/AVX512-BF16)")
     args = ap.parse_args()
 
     set_seed(args.seed)
@@ -81,7 +90,7 @@ def main() -> None:
 
     tok = AutoTokenizer.from_pretrained(args.base)
     model = AutoModelForSequenceClassification.from_pretrained(
-        args.base, num_labels=1, problem_type="regression"
+        args.base, num_labels=1, problem_type="regression", attention_probs_dropout_prob=args.attn_dropout
     )
     t0 = time.perf_counter()
     train_ids = encode(tok, train["text"], args.max_len)
@@ -99,8 +108,10 @@ def main() -> None:
     t_start = time.perf_counter()
     model.train()
     while step < total:
-        for x, mask, y in batches(train_ids, labels, args.batch_size, True, rng):
-            loss = loss_fn(model(input_ids=x, attention_mask=mask).logits.squeeze(-1), y)
+        for x, mask, y in batches(train_ids, labels, args.batch_size, True, rng, pad_to=args.max_len):
+            with torch.autocast("cpu", dtype=torch.bfloat16, enabled=args.bf16):
+                logits = model(input_ids=x, attention_mask=mask).logits.squeeze(-1)
+            loss = loss_fn(logits.float(), y)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
@@ -131,6 +142,8 @@ def main() -> None:
         "lr": args.lr,
         "max_len": args.max_len,
         "threads": torch.get_num_threads(),
+        "bf16_autocast": args.bf16,
+        "attn_dropout": args.attn_dropout,
         "train_seconds": time.perf_counter() - t_start,
         "best_val_binary_f1": best_f1,
         "log": log,

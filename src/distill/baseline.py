@@ -38,7 +38,7 @@ def build(alpha: float) -> Pipeline:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--alphas", type=float, nargs="+", default=[0.3, 1.0, 3.0, 10.0])
+    ap.add_argument("--alphas", type=float, nargs="+", default=[0.03, 0.1, 0.3, 1.0])
     args = ap.parse_args()
 
     train, val = load_split("train"), load_split("val")

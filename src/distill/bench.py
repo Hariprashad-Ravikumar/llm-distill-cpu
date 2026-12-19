@@ -37,12 +37,12 @@ def _disk_mb(name: str) -> float:
     return (ONNX_INT8 if name.endswith("int8") else ONNX_FP32).stat().st_size / 1e6
 
 
-def worker(name: str, n_latency: int, n_throughput: int, threads: int, split: str) -> dict:
-    from .data import load_split
+def worker(name: str, n_latency: int, n_throughput: int, threads: int, texts_path: str) -> dict:
     from .metrics import latency_summary
     from .predict import make_predictor
 
-    texts = load_split(split)["text"].tolist()
+    with open(texts_path) as f:  # small JSON, so peak RSS reflects the model, not the dataset
+        texts = json.load(f)
     rss_before = _rss_mb()
     t0 = time.perf_counter()
     model = make_predictor(name, threads=threads)
@@ -85,7 +85,7 @@ def main() -> None:
     ap.add_argument("--n-latency", type=int, default=500)
     ap.add_argument("--n-throughput", type=int, default=2000)
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 1)
-    ap.add_argument("--split", default="test")
+    ap.add_argument("--split", default="test", help="split name (worker: path to a JSON list of texts)")
     ap.add_argument("--out", default=str(RESULTS_DIR / "bench.json"))
     args = ap.parse_args()
 
@@ -93,10 +93,20 @@ def main() -> None:
         print(json.dumps(worker(args.worker, args.n_latency, args.n_throughput, args.threads, args.split)))
         return
 
+    import tempfile
+
+    from .data import load_split
+
+    n_docs = max(args.n_latency + 20, args.n_throughput)
+    texts = load_split(args.split)["text"].head(n_docs).tolist()
+    tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+    json.dump(texts, tmp)
+    tmp.close()
+
     results = []
     for name in args.backends:
         cmd = [sys.executable, "-m", "distill.bench", "--worker", name, "--n-latency", str(args.n_latency),
-               "--n-throughput", str(args.n_throughput), "--threads", str(args.threads), "--split", args.split]
+               "--n-throughput", str(args.n_throughput), "--threads", str(args.threads), "--split", tmp.name]
         env = dict(os.environ, OMP_NUM_THREADS=str(args.threads))
         out = subprocess.run(cmd, capture_output=True, text=True, check=True, env=env)
         res = json.loads(out.stdout.strip().splitlines()[-1])
@@ -105,6 +115,7 @@ def main() -> None:
         print(f"{name:20s} p50 {lat['p50_ms']:7.2f} ms  p95 {lat['p95_ms']:7.2f} ms  "
               f"{res['throughput_docs_per_s']:8.1f} docs/s  peak RSS {res['peak_rss_mb']:7.0f} MB")
 
+    os.unlink(tmp.name)
     machine = {
         "cpu": platform.processor() or platform.machine(),
         "cpu_model": _cpu_model(),

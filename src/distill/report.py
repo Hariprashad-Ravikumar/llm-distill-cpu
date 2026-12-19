@@ -100,7 +100,24 @@ def main() -> None:
 
     out = "\n".join(lines) + "\n"
     (RESULTS_DIR / "RESULTS.md").write_text(out)
+    _splice_into_readme(out)
     print(out)
+
+
+def _splice_into_readme(block: str) -> None:
+    """Replace the text between the RESULTS markers in README.md, if present."""
+    from .config import ROOT
+
+    readme = ROOT / "README.md"
+    if not readme.exists():
+        return
+    text = readme.read_text()
+    start, end = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
+    if start in text and end in text:
+        head, rest = text.split(start, 1)
+        _, tail = rest.split(end, 1)
+        demoted = block.replace("\n## ", "\n### ").replace("## ", "### ", 1)
+        readme.write_text(f"{head}{start}\n{demoted}{end}{tail}")
 
 
 if __name__ == "__main__":
